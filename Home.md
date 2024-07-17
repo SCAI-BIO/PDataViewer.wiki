@@ -15,7 +15,7 @@ PDataViewer is designed to:
 - Display ethnoracial diversity in each Parkinson's disease cohort study.
 - Demonstrate semantic feature mappings across cohorts.
 - Showcase participant drop-out rates in longitudinal studies for specified features.
-- Utilize [index](https://github.com/SCAI-BIO/index), a semantic auto-harmonization tool, to harmonize multiple cohort studies against a user-specified standard or, by default, against the [Parkinson's Disease Common Data Model (PASSIONATE)](https://zenodo.org/records/10218362).
+- Utilize [INDEX (the Intelligent Data Steward Toolbox)](https://github.com/SCAI-BIO/index), a semantic auto-harmonization tool, to harmonize multiple cohort studies against a user-specified standard or, by default, against the [Parkinson's Disease Common Data Model (PASSIONATE)](https://zenodo.org/records/10218362).
 - Showcase the embedding space of PASSIONATE variables with a t-SNE plot.
 
 # What Problem Does PDataViewer Solve?
