@@ -1,5 +1,3 @@
-# Requirements
-
 - Python >= 3.10
 - Angular = 18.2.x
 - Node.js >= 18.9.1
