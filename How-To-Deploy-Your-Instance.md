@@ -1,5 +1,3 @@
-# How to Deploy Your Instance
-
 This page is for the scientist who does not want to or is unable to share their data but wants to analyze the distribution of their data. We expect users to have installed the requirements before continuing with this page. Please refer to the [Requirements](https://github.com/SCAI-BIO/PDataViewer/wiki/Requirements) section of this wiki if you are unsure how to install them.
 
 ## Contents
