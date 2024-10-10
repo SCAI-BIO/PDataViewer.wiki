@@ -4,7 +4,6 @@
 - TypeScript >= 5.4.0, <5.6.0
 
 ## Contents
-- [Requirements](#requirements)
 - [How to Install the Requirements](#how-to-install-the-requirements)
   - [Windows](#how-to-install-the-requirements-on-windows)
     - [Python](#python)
