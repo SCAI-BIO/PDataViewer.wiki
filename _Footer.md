@@ -1,1 +1,1 @@
-Copyright © 2024 Fraunhofer SCAI
+Copyright © 2026 Fraunhofer SCAI
