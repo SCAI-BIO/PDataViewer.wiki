@@ -1,113 +1,72 @@
-- Python == 3.14
-- Angular == 21.x.x
-- Node.js >= 20.19.0
-- TypeScript >= 5.9.0, <6.0.0
+# Requirements
 
-## Contents
-- [Windows](#windows)
-  - [Python](#python)
-  - [Node.js](#nodejs)
-  - [TypeScript](#typescript)
-  - [Angular](#angular)
-- [Linux](#linux)
-  - [Python](#python-1)
-  - [Node.js](#nodejs-1)
-  - [TypeScript](#typescript-1)
-  - [Angular](#angular-1)
+PDataViewer consists of a **React and TypeScript frontend**, a **Python FastAPI backend**, and a **PostgreSQL database**. The requirements below are for developers running or deploying the project; visitors using the hosted web application do not need to install these tools.
 
----
+## Local development prerequisites
 
-### Windows
+| Component | Requirement | Notes |
+| --- | --- | --- |
+| [Git](https://git-scm.com/) | A recent version | Clone and contribute to the repository. |
+| [Node.js](https://nodejs.org/) | **26 recommended**; supported by `package.json`: `^22.12.0 \|\| ^24.0.0 \|\| >=26.0.0` | Runs the Vite development server and frontend build. |
+| [npm](https://docs.npmjs.com/) | Included with Node.js | Installs frontend dependencies using `npm ci`. |
+| [Python](https://www.python.org/) | `>=3.14,<3.15` | Required to run the FastAPI backend locally. |
+| [uv](https://docs.astral.sh/uv/) | A compatible current release | Manages Python dependencies from `backend/uv.lock`. |
+| [PostgreSQL](https://www.postgresql.org/) | **18** | Required by the backend; can instead be run in Docker. |
 
-### Python
+A **Keycloak** instance is needed for functionality that uses authenticated API endpoints. Public functionality can be developed without setting up a dedicated Keycloak server, but protected operations require a working authentication configuration.
 
-1. **Download & Install:**
-   - Download Python 3.14 from the [official website](https://www.python.org/downloads/).
-   - **Crucial:** Ensure you check "**Add Python to PATH**" before clicking install.
+## Containerized development and deployment
 
-2. **Install `uv` Package Manager:**
-   - Run:
+Install [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/) to use the repository's container-based development environment. Docker is **optional** when running the frontend, backend, and database directly on your machine.
 
-     ```sh
-     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-     ```
+The repository's `docker-compose.yml` configures a Vite development frontend on port **5173**, the FastAPI backend on port **5000**, and PostgreSQL **18** on port **5432**. The separate production frontend image builds static assets using Vite and serves them with Nginx on container port **80**.
 
-#### Node.js
+Kubernetes and Helm are only required when deploying to infrastructure that uses them; they are not needed for local development.
 
-1. **Download:**
-   - Get the installer (.msi) for version >= 20.19.0 from the [official website](https://nodejs.org/).
+## Frontend dependencies
 
-2. **Install:**
-   - Run the installer and ensure "**Add to PATH**" is selected.
+The frontend is built with **React 19**, **TypeScript 7**, and **Vite 8**, with React Router, TanStack Query and Table, Tailwind CSS, locally maintained Base UI components, Apache ECharts, and D3. Vitest and Oxlint provide testing and linting.
 
-#### TypeScript
+**Do not install React, TypeScript, Vite, or Angular CLI globally.** All JavaScript dependencies are declared in [`frontend/package.json`](https://github.com/SCAI-BIO/PDataViewer/blob/main/frontend/package.json) and installed locally:
 
-1. **Install TypeScript globally via npm:**
-   - Run
+```bash
+cd frontend
+npm ci
+```
 
-     ```sh
-     npm install -g typescript5.9
-     ```
+The backend's FastAPI and SQLAlchemy dependencies are managed through [`backend/pyproject.toml`](https://github.com/SCAI-BIO/PDataViewer/blob/main/backend/pyproject.toml) and `uv.lock`:
 
-#### Angular
+```bash
+cd backend
+uv sync --locked
+```
 
-1. **Install Angular CLI:**
-   - Run:
+## Environment configuration
 
-     ```sh
-     npm install -g @angular/cli@21
-     ```
+For local frontend development, create `frontend/.env.local` with:
 
-### Linux
+```dotenv
+VITE_API_URL=/api
+```
 
-#### Python
+The Vite development proxy forwards `/api` requests to the locally running FastAPI backend on `http://localhost:5000` and strips the `/api` prefix. This proxy is **not** provided by the production Nginx container. For production, set `VITE_API_URL` to a browser-accessible API URL (or configure a reverse proxy for `/api`) **when building the frontend image**. Values prefixed `VITE_` are embedded into the client bundle and must not contain secrets.
 
-1. **Dependencies:**
-   - Run:
+The backend requires valid PostgreSQL connection settings (`POSTGRES_*`). Set `KEYCLOAK_*` settings when using protected endpoints and `ALLOWED_ORIGINS` to permit the appropriate browser origin—for example, `http://localhost:5173` in local development.
 
-     ```sh
-     sudo apt update
-     sudo apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python3-openssl git
-     ```
+## Check your installation
 
-2. **Install pyenv & Python 3.14:**
-   - Run:
+```bash
+node --version
+npm --version
+python --version
+uv --version
+```
 
-     ```sh
-     curl https://pyenv.run | bash
-     # Add pyenv to shell config (e.g., .bashrc or .zshrc) if not already present
-     pyenv install 3.14.0
-     pyenv global 3.14.0
-     ```
+If using Docker, also check:
 
-#### Node.js
+```bash
+docker --version
+docker compose version
+```
 
-1. **Install/Update nvm**
-   - Run:
-
-     ```sh
-     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | bash
-     ```
-
-2. **Install Node**
-
-     ```sh
-     nvm install 20.19.0
-     nvm use 20.19.0
-     ```
-
-#### TypeScript
-
-1. **Install TypeScript:**
-   - Run:
-     ```sh
-     npm install typescript@5.9
-     ```
-
-#### Angular
-
-1. **Install Angular CLI:**
-   - Run:
-     ```sh
-     npm install @angular/cli@21
-     ```
+For installation, configuration, and launch instructions, see the [repository README](https://github.com/SCAI-BIO/PDataViewer#readme) and [frontend README](https://github.com/SCAI-BIO/PDataViewer/blob/main/frontend/README.md).
